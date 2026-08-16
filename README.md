@@ -1,1 +1,1 @@
-This were Assignments during my First Year Year(2024-25) at ISI Bangalore.
+These were Assignments during my First Year Year(2024-25) at ISI Bangalore. I didn't like the order of the previous repos so i deleted those and created this repo with all the things in those in the same. Previously looked messy, but now much cleaner.
