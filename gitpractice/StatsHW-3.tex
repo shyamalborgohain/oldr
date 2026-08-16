@@ -1,0 +1,294 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% Page setup
+\geometry{a4paper, margin=0.9in, top=1in}
+
+% Fancy header setup
+\pagestyle{fancy}
+\fancyhf{} % Clear default header/footer
+\renewcommand{\headrulewidth}{0.4pt} % Border underline after title
+\fancyhead[L]{Shyamal Borgohain(bmat2431)} % Left header
+\fancyhead[C]{} % Center header
+\fancyhead[R]{Introduction to Statistics and Computation with Data} % Right header
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Homework-3}} \\ % Title
+    \rule{\textwidth}{0.4pt} % Bordered underline
+\end{center}
+
+\begin{flushleft}
+\parskip=0.5cm
+\textbf{Q1.} A certain company of battery claims that the average life of a certain type of their battery is 75 weeks. The average life of each of 9 randomly selected batteries is listed below. Assume the battery life distribution is normal. It is of interest to know if the sample data suggest the average life is smaller than 75 weeks.
+\[
+74.5, 75.0, 72.3, 76.0, 75.2, 75.1, 75.3, 74.9, 74.8
+\]
+\begin{enumerate}
+    \item[(a)] State the appropriate null and alternative hypotheses.
+    \item[(b)] What is the test statistic and its distribution?
+    \item[(c)] Compute the value of the test statistic for the hypotheses in part (a).
+    \item[(d)] Compute the approximate p-value associated with the test statistic in (c).
+    \item[(e)] Does the sample data support the alternative hypothesis at the 0.05 level? What do you conclude about the average life of the batteries?
+\end{enumerate}
+
+\textbf{Solution:} The Company claims that the average life of a certain type of their battery is 75 weeks. We are testing if the sample data suggest the average life is smaller than 75 weeks.
+
+From the given sample data, we first compute the sample mean$(\bar{x})$ and sample standard deviation$(s)$. Let $x_i$ denote the $i^{th}$ sample point, and $n = 9$ is the sample size.
+
+Sample Mean$(\bar{x})$:\[
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i = \frac{74.5 + 75.0 + \dots + 74.8}{9} = \frac{673.1}{9} = 74.79
+\]
+
+Sample Standard Deviation$(s)$:
+\[
+s = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2}
+\]
+\[
+= \sqrt{\frac{1}{8} \left[ (74.5 - 74.79)^2 + \dots + (74.8 - 74.79)^2 \right]} \quad \approx 1.02
+\]
+
+\textbf{a) Null Hypothesis}$(H_0)$: The average life of the battery is 75 weeks.
+\[
+H_0: \mu = 75
+\]
+\textbf{Alternative Hypothesis}$(H_a)$: The average life of the battery is smaller than 75 weeks.
+\[
+H_a: \mu < 75 \: \text{(Left-Tailed)}
+\]
+
+\textbf{b)} Since, sample size $n = 9 < 30$, this is a small sample and we use the t-test. Under $H_0$, the \textbf{test statistic} is:
+\[
+t_c = \frac{\bar{x} - \mu}{s/\sqrt{n}} \sim t_{n-1}, \text{ assuming normality and independence of the 9 samples.}
+\]
+where
+\begin{itemize}
+    \item \( \mu = 75 \) (Population Mean)
+    \item \( \bar{x} = 74.79 \) (Sample Mean)
+    \item \( s = 1.02 \) (Sample Standard Deviation)
+    \item \( n = 9 \) (Sample Size)
+\end{itemize}
+The test statistic follows the \textbf{Student's t-distribution} with 8 degrees of freedom.
+
+\textbf{c)} Now, we calculate the value of the test statistic, $t_c$:
+\[
+t_c = \frac{74.79 - 75}{1.02 / \sqrt{9}} = \frac{-0.21}{1.02 / 3} \: \approx -0.617
+\]
+Thus, the test statistic for the null hypothesis is approximately:
+\[
+t_c \approx -0.617
+\]
+\textbf{d)} Under $H_a$, this is a left-tailed test and the p-value for the test statistic is given by:
+\[
+p\text{-value} = P\left( \frac{\bar{x} - \mu}{s/\sqrt{n}} \leq t_c \right) = P\left(t_{n-1} \leq -0.617 \right)
+\]
+From the t-table, for 8 degrees of freedom we find that:
+\[
+p \approx 0.276
+\]
+
+\textbf{e) Decision:} Since, the p-value $(0.276)$ of the test statistic is greater than the significance level $\alpha = 0.05$, so we do not reject the null hypothesis at $\alpha = 0.05$ level of significance.
+
+This means that the sample data does not provide sufficient evidence to support the alternative hypothesis at $\alpha = 0.05$ level.
+
+\textbf{Conclusion:} The sample data does not provide sufficient evidence to conclude that the average battery life is less than 75 weeks.
+
+\textbf{Q2.}  A garment manufacturing company recorded the amount of time that it took to make a pair of jeans on 8 different occasions. The times in minutes are listed below. Assume these measurements were taken from a population with a normal distribution. The company claims that the average time is not more than 11 minutes and we want to test this claim.
+\[
+12.5, 13.0,11.9,10.2,13.1,13.6,13.8,14.0
+\]
+
+\begin{enumerate}
+    \item[(a)] State the appropriate null and alternative hypotheses.
+    \item[(b)] What is the test statistic and its distribution.
+    \item[(c)] Compute the value of the test statistic for the hypotheses in part (a).
+    \item[(d)] Compute the approximate p-value associated with the test statistic in (c).
+    \item[(e)] Does the sample data support the alternative hypothesis at the 0.05 level? What do you conclude about the average time to make a pair of jeans?
+\end{enumerate}
+
+\textbf{Solution:} The Company claims that the average time of manufacturing a pair of jeans is not more than 11 minutes. We are testing if the average time is more than 11 minutes.
+
+From the given sample data, we first calculate the sample mean$(\bar{x})$ and the sample standard deviation$(s)$. Let $x_i$ denote the $i^{th}$ sample point and n = 8 is the sample size.
+
+Sample Mean$(\bar{x})$:
+\[
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i = \frac{12.5 + 13.0 + \dots + 14.0}{8} = \frac{102.1}{8} = 12.7625
+\]
+
+Sample Standard Deviation$(s)$:
+\[
+s = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2}
+\]
+\[
+= \sqrt{\frac{1}{7} \left[ (12.5 - 12.7625)^2 + \dots + (14.0 - 12.7625)^2 \right]} \quad \approx 1.24
+\]
+
+\textbf{a) Null Hypothesis$(H_0)$:} The average time  is not more than 11 minutes.
+\[
+H_0: \mu \leq 11
+\]
+\textbf{Alternative Hypothesis$(H_a)$:} The average time is more than 11 minutes. 
+\[
+H_a: \mu > 11 \: \text{(Right-Tailed)}
+\]
+
+\textbf{b)} Since, sample size $n = 8 < 30$, this is a small sample and we use the t-test. Under $H_0$, the \textbf{test statistic} is:
+\[
+t_c = \frac{\bar{x} - \mu}{s/\sqrt{n}} \sim t_{n-1}, \text{ assuming normality and independence of the 8 samples.} 
+\]
+where
+\begin{itemize}
+    \item $\mu = 11$ (Population Mean)    
+    \item $\bar{x} = 12.7625$ (Sample Mean)
+    \item $s = 1.24$ (Sample Standard Deviation)       
+    \item $n = 8$ (Sample Size)
+\end{itemize}
+The test statistic follows the Student's t-distribution with 7 degrees of freedom.
+
+\textbf{c)} Now, we compute the value of the test statistic, $t_c$:
+\[
+t_c = \frac{12.7625 - 11}{1.24 / \sqrt{8}} \: \approx 4.02
+\]
+Thus, the test statistic for the null hypothesis is approximately:
+\[
+t_c \approx 4.02
+\]
+
+\textbf{d)} Under $H_a$, this is a right-tailed test and the p-value for the test statistic is:
+\[
+    p-value = P\left(\frac{\bar{x} - \mu}{s/\sqrt{n}} > t_c \right) = P\left(t_{n-1} > 4.02 \right)
+\]
+From the t-table, for 7 degrees of freedom we find that:
+\[
+p \approx 0.0025
+\]
+
+\textbf{e)  Decision:} Since the p-value (0.0025) is less than the significance level $\alpha =0.05$, so we reject the null hypothesis.\\
+
+This means that the sample data provides enough evidence to support the alternative hypothesis at the 0.05 level of significance.
+
+\textbf{Conclusion:} There is enough evidence from the sample data to conclude that the average time to make a pair of jeans is more than 11 minutes.
+
+\textbf{Q3.}  An aircraft manufacturer requires bolts that are part of the landing gear assembly to have a mean diameter of 1.1 inches with a variance of not more than 0.04 inches$^2$. The bolts are purchased from an outside supplier. A random sample of 30 bolts from a recently received shipment yielded a variance of 0.054 inches$^2$. Should the shipment be returned? Perform the appropriate test of hypothesis using $\alpha = 0.05$. State the null and alternative hypotheses, assumptions, test statistic, its distribution and value, critical region, decision and conclusion.
+
+\textbf{Solution:} The manufacturer requires bolts of mean diameter of 1.1. inches with a variance of not more than 0.04 inches$^2$. We are testing if the variance of bolt diameter exceeds 0.04 inches$^2$.
+
+\textbf{Null Hypothesis$(H_0)$:} The variance of bolt diameter is not more than 0.04 inches$^2$.
+\[
+H_0: \sigma^2 \leq 0.04
+\]
+
+\textbf{Alternative Hypothesis$(H_a)$:} Variance of bolt diameter is more than 0.04 inches$^2$.
+\[
+H_a: \sigma^2 > 0.04 \: \text{(Right-Tailed)}
+\]
+Since, sample size $n = 30$, this is a large sample and we use the Chi-square$(\chi^2)$ test. Under $H_0$, the \textbf{test statistic} is:
+\[
+\chi_c^2 = \frac{(n-1)s^2}{\sigma^2} \sim \chi^2_{n-1}
+\]
+where
+\begin{itemize}
+    \item $\sigma^2 = 0.04$ (Population Variance)    
+    \item $s^2 = 0.054$ (Sample Variance)
+    \item $n = 30$ (Sample Size)
+\end{itemize}
+\textbf{Assumptions:} The sample of bolt diameters follow an independent normal distribution as the Chi-square$(\chi^2)$ test for variance is valid only if the population is independent and normally distributed.
+
+The \textbf{test statistic$(\chi_c^2)$} follows the \textbf{Chi-square$(\chi^2)$ Distribution} with 29 degrees of freedom.
+
+Now, we calculate the value of the test statistic, $\chi_c^2$:
+\[
+\chi_c^2 = \frac{(30-1)0.054}{0.04} \: = 39.15
+\]
+
+\textbf{Critical Region:} Under $H_a$, this is a right-tailed test. From the Chi-square$(\chi^2)$ table, for 0.05 level of significance and 29 degrees of freedom, the critical value, $\chi^2_{0.05, 29}$ is:
+\[
+\chi^2_{0.05, 29} = 42.557
+\]
+So, the critical region is:
+\[
+\chi^2 > \chi^2_{0.05, 29} = 42.557
+\]
+
+\textbf{Decision:} Since, the test statistic, $\chi_c^2 = 39.15$ is less than the critical value, $\chi^2_{0.05, 29} = 42.557$ at 0.05 level of significance for 29 degrees of freedom, so we do not reject the null hypothesis.
+
+\textbf{Conclusion:} At 0.05 level of significance, there is not enough evidence to conclude that the variance of bolt diameter exceeds 0.04 inches$^2$. Hence, the shipment should not be returned.
+
+\textbf{Q4.} A government testing agency studies aspirin capsules to see if customers are getting cheated with capsules that contain lesser amounts of medication than advertised. Suppose the testing agent concludes the capsules contain a mean amount below the advertised level when in fact the advertised level is the true mean. Which type of error, if any, did the testing agency commit?
+\begin{enumerate}
+    \item[(a)] This is a Type I error.
+    \item[(b)] This is a Type II error.
+    \item[(c)] This is a correct decision.
+    \item[(d)] Need more information to answer this question.
+\end{enumerate}
+
+\textbf{Solution:} A Type I error occurs when the null hypothesis is rejected when it is actually true. Here, the null hypothesis states that the capsules contain the advertised amount of medication. Since, the testing agent concludes that the capsules contain a mean amount below the advertised level(i.e, rejecting $H_0$) when, in fact, it is true, so this is a Type I error.\\
+Hence, the correct answer is \textbf{(a) This is a Type I error.}
+
+\textbf{Q5.}  If we reject the null hypothesis, we conclude that:
+\begin{enumerate}
+    \item[(a)] There is not enough statistical evidence to infer that the alternative hypothesis is true.
+    \item[(b)] There is enough statistical evidence to infer that the alternative hypothesis is true.
+    \item[(c)] There is enough statistical evidence to infer that the null hypothesis is true.
+    \item[(d)] The test is statistically insignificant at whatever level of significance the test was conducted at.
+\end{enumerate}
+
+\textbf{Solution:} If we reject the null hypothesis, it means the sample data provides enough statistical evidence to infer that the alternative hypothesis is true at the given significance level. However, this does not prove the alternative hypothesis is absolutely true, but it is strongly supported by the data.\\
+Hence, the correct answer is \textbf{(b).}
+
+\textbf{Q6.}  Consider testing the hypotheses $H_0 : \mu = 0$ vs $H_a : \mu \neq 0$ with a large sample. If the value of the test statistic is equal to 1.36, then the p-value is:
+\begin{enumerate}
+    \item[(a)] 0.4131
+    \item[(b)] 0.1738
+    \item[(c)] 0.2066
+    \item[(d)] 0.9131
+\end{enumerate}
+
+\textbf{Solution:} Since the sample is large, we use the standard normal z-statistic and is given by:
+\[
+z = \frac{\bar{x}-\mu}{s/\sqrt{n}} = 1.36 \sim N(0,1) \text{ by Central Limit Theorem}
+\]
+Under $H_a$, this is a two-tailed test and the p-value is given by:
+\[
+p = P(|z| > 1.36)
+\]
+From the Z-table, $P(z>1.36) = 0.0869$ and $P(z<-1.36) = 0.0869$.\\
+Thus, the p-value is:
+\[
+p = P(z<-1.36) + P(z>1.36) = 2\times0.0869 = 0.1738
+\] 
+Hence, the correct answer is \textbf{(b) 0.1738}
+
+\textbf{Q7.}  If a hypothesis is rejected at the 0.02 level of significance, it:
+\begin{enumerate}
+    \item[(a)] must be rejected at any level.
+    \item[(b)] must be rejected at the 0.05 level.
+    \item[(c)] must not be rejected at the 0.05 level.
+    \item[(d)] may be rejected or not rejected at the 0.05 level.
+\end{enumerate}
+
+\textbf{Solution:} If a hypothesis is rejected at the 0.02 level of significance, it means the p-value is less than 0.02. Since, $0.02 < 0.05$, the hypothesis must also be rejected at the 0.05 level.\\
+Hence, the correct answer is \textbf{(b) must be rejected at the 0.05 level.}
+
+\textbf{Q8.} Which of the following p-values will lead us to reject the null hypothesis if the level of significance is 0.05?
+\begin{enumerate}
+    \item[(a)] 0.025
+    \item[(b)] 0.051
+    \item[(c)] 0.10
+    \item[(d)] 0.20
+\end{enumerate}
+
+\textbf{Solution:} The null hypothesis is rejected when the p-value is less than the significance level of 0.05. Among the given options, only 0.025 is less than 0.05, leading to rejection of the null hypothesis. The other options (0.051, 0.10, 0.2) are greater than 0.05, so we do not reject the null hypothesis.\\
+Hence, the correct answer is \textbf{(a) 0.025.}
+
+
+\textbf{THANK YOU!}
+
+\end{flushleft}
+
+\end{document}
